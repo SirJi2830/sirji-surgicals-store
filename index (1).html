@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b4a3c">
+<title>Sir Ji Surgicals | Online Store</title>
+<style>
+:root{--green:#0b4a3c;--mint:#e7f4ee;--gold:#c7a45b;--ink:#18251f;--muted:#66756e;--line:#dce7e1}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#073b31,#12614d);color:white;padding:22px max(18px,calc((100% - 1100px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid #d8c18c}
+h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#dcece5;font-size:13px}.hero{max-width:1100px;margin:22px auto;padding:0 18px}.banner{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 8px 25px #143c2a0b}.banner h2{margin:0 0 6px;font-size:22px;color:var(--green)}.banner p{margin:0;color:var(--muted)}.tag{background:#fff5dd;color:#795a1c;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700;white-space:nowrap}
+main{max-width:1100px;margin:auto;padding:0 18px 50px}.toolbar{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}.toolbar input,.toolbar select{padding:12px;border:1px solid var(--line);border-radius:11px;background:white;font:inherit}.toolbar input{flex:1;min-width:190px}.layout{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;display:flex;flex-direction:column;min-height:180px}.phead{display:flex;justify-content:space-between;gap:8px}.num{font-size:11px;color:var(--muted);background:#f0f5f2;padding:4px 7px;border-radius:7px;height:max-content}.product h3{font-size:15px;margin:8px 0 5px}.meta{font-size:12px;color:var(--muted);line-height:1.55}.price{font-weight:800;color:var(--green);font-size:17px;margin:10px 0}.variantpick{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.picklabel{font-size:11px;color:var(--muted);display:grid;gap:4px}.variant{max-width:135px;border:1px solid var(--line);border-radius:8px;padding:7px;background:#fff;color:var(--ink);font:12px system-ui}.actions{display:flex;gap:8px;margin-top:auto}.qty{width:58px;border:1px solid var(--line);border-radius:9px;padding:8px}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:var(--mint);color:var(--green)}.cart{position:sticky;top:12px;background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.cart h2{margin:0 0 12px;font-size:19px}.empty{color:var(--muted);font-size:13px;padding:18px 0}.cartrow{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13px}.cartrow small{display:block;color:var(--muted)}.remove{border:0;background:none;color:#a33;cursor:pointer}.total{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-weight:800}.form{display:grid;gap:9px;margin-top:14px}.form input,.form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit}.form textarea{min-height:70px;resize:vertical}.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}.mobilecart{display:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr}.cart{position:static}.banner{align-items:flex-start;flex-direction:column}.mobilecart{display:inline-block}}
+@media(max-width:420px){.products{grid-template-columns:1fr}.product{min-height:155px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">SJ</div><div><h1>Sir Ji Surgicals</h1><p>Care with Cure!! · Hospital garments, hotel linen, school dresses & apparel solutions</p></div></div></header>
+<section class="hero"><div class="banner"><div><h2>Welcome to our Store</h2><p>Browse products, add quantities to your cart and send your order directly to us.</p></div><span class="tag">F.O.R. prices · GST extra</span></div></section>
+<main>
+<div class="toolbar"><input id="search" placeholder="Search products…"><select id="category"><option value="">All products</option><option>Garments</option><option>Bed & Linen</option><option>Accessories</option><option>Custom Orders</option></select></div>
+<div class="layout"><section><div class="products" id="products"></div></section>
+<aside class="cart"><h2>Your Cart <span id="count" style="color:#74847c;font-size:13px">(0)</span></h2><div id="cartItems" class="empty">Your cart is empty. Add products to begin.</div><div class="total"><span>Estimated total</span><span id="total">₹0.00</span></div>
+<div class="form"><strong style="font-size:14px">Delivery / Contact Details</strong><input id="customer" placeholder="Doctor / Customer name *"><input id="hospital" placeholder="Hospital / Clinic name"><input id="phone" placeholder="Mobile number *" inputmode="tel"><textarea id="address" placeholder="Delivery address"></textarea><textarea id="remarks" placeholder="Size, colour or other instructions"></textarea><button class="btn" onclick="sendOrder()">Send Order on WhatsApp</button></div>
+<p class="note">Order will be sent as a WhatsApp message for confirmation. Payment is not collected on this demo. Prices are as per the supplied rate list; GST extra. Items with no printed price are marked “Price on request”.</p></aside></div>
+</main><div class="foot">Sir Ji Surgicals · +91 9695640403 · sirjisurgicals@gmail.com</div>
+<script>
+const products=[
+["Surgeon gown Taffeta","Free Size","Green/Blue",550,"Garments"],
+["Surgeon gown plain","Free Size","Green/Blue",450,"Garments"],
+["Cut Sheet taffeta","100×150","Green/Blue",395,"Bed & Linen"],
+["Cut Sheet plain","100×150","Green/Blue",185,"Bed & Linen"],
+["Trolly sheet Taffeta","100×150","Green/Blue",375,"Bed & Linen"],
+["Trolly sheet plain","100×150","Green/Blue",165,"Bed & Linen"],
+["Taffeta Apron","Free Size","Green",295,"Garments"],
+["Plastic Apron","Free Size","Transparent",195,"Garments"],
+["Dr Apron (Cotton)","32/34/36/38/40","White/S.Blue/Pink",500,"Garments"],
+["Dr Lab Coat (Cotton Mix)","32/34/36/38/40","White/S.Blue/Pink",450,"Garments"],
+["Dr Kurta Paijama","Free Size","C-green/Blue/Pink",650,"Garments"],
+["Dr Kurta Paijama cotton mix","Free Size","R&W/B&W/Grey",750,"Garments"],
+["Patient dress","Free Size","R&W/R&W/Grey",475,"Garments"],
+["New Born baby kit","4/5/6 pcs set","Green/Orange",165,"Garments"],
+["Polly bedsheet with pc.","3+6 ft","S.Blue/Maroon",325,"Bed & Linen"],
+["Microfibre bedsheets","60×90 inches","Multi colors",295,"Bed & Linen"],
+["Bedsheet cotton","60×90 inches","Multicolour",335,"Bed & Linen"],
+["Taffeta sheet","1×1 mtr","Green/Maroon",220,"Bed & Linen"],
+["Rubber sheet","1×1 mtr","",150,"Bed & Linen"],
+["Cap","Free Size","Green/Blue",70,"Accessories"],
+["Mask","Free Size","Green/Blue",40,"Accessories"],
+["Mop/sponge/gange","6/8/12 layer","White",400,"Accessories"],
+["Pillow cover","Unisex","Multicolour",85,"Bed & Linen"],
+["Staff Dress (Suiting)","Unisex","On Demand",1050,"Custom Orders"],
+["Pant Shirt (With Logo)","Unisex","On Demand",950,"Custom Orders"],
+["Baby Blanket","Standard size","Blue/Red",null,"Bed & Linen"],
+["Heavy Blanket","Standard size","Blue/Red",null,"Bed & Linen"],
+["ON DEMAND DRESS","Standard Size","On demand color",null,"Custom Orders"]
+];
+const cart={};
+const money=n=>"₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('category').value;
+ document.getElementById('products').innerHTML=products.map((p,i)=>({p,i})).filter(({p})=>(!cat||p[4]===cat)&&p.join(" ").toLowerCase().includes(q)).map(({p,i})=>`<article class="product"><div class="phead"><span class="num">SJ-${String(i+1).padStart(3,'0')}</span><span class="num">${p[4]}</span></div><h3>${p[0]}</h3><div class="meta">Available size options: ${p[1]}<br>Available colours: ${p[2]||"As listed"}</div>
+<div class="variantpick">
+${(p[1].includes("/") || p[1].includes(",")) ? `<label class="picklabel">Choose size <select class="variant" id="s${i}">${p[1].split(/[\\/ ,]+/).filter(Boolean).map(v=>`<option>${v}</option>`).join("")}</select></label>` : ""}
+${(p[2].includes("/") || p[2].includes(",")) ? `<label class="picklabel">Choose colour <select class="variant" id="c${i}">${p[2].split(/[\\/ ,]+/).filter(Boolean).map(v=>`<option>${v}</option>`).join("")}</select></label>` : ""}
+</div>
+<div class="price">${p[3]==null?"Price on request":money(p[3])}</div><div class="actions"><input class="qty" type="number" min="1" value="1" id="q${i}"><button class="btn" onclick="add(${i})">Add to cart</button></div></article>`).join('');
+ renderCart();
+}
+function add(i){
+ let p=products[i],q=Math.max(1,parseInt(document.getElementById('q'+i).value)||1);
+ let size=document.getElementById('s'+i)?.value||p[1],colour=document.getElementById('c'+i)?.value||p[2]||"As listed";
+ let key= i+"|"+size+"|"+colour;
+ if(!cart[key])cart[key]={i,size,colour,qty:0};
+ cart[key].qty+=q;renderCart();
+}
+function removeItem(key){delete cart[key];renderCart()}
+function renderCart(){
+ let keys=Object.keys(cart),count=keys.reduce((s,k)=>s+cart[k].qty,0),total=keys.reduce((s,k)=>s+(products[cart[k].i][3]||0)*cart[k].qty,0);
+ document.getElementById('count').textContent=`(${count})`;document.getElementById('total').textContent=money(total);
+ document.getElementById('cartItems').className=keys.length?'':'empty';
+ document.getElementById('cartItems').innerHTML=keys.length?keys.map(k=>{let x=cart[k],p=products[x.i];return `<div class="cartrow"><div><b>${p[0]}</b><small>Size: ${x.size} · Colour: ${x.colour}<br>${x.qty} × ${p[3]==null?"Price on request":money(p[3])}</small></div><button class="remove" onclick="removeItem('${k.replace(/'/g,"\\'")}')">Remove</button></div>`}).join(''):'Your cart is empty. Add products to begin.';
+}
+function sendOrder(){
+ let keys=Object.keys(cart);if(!keys.length){alert("Please add at least one product.");return}
+ let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim();
+ if(!name||!phone){alert("Please enter customer name and mobile number.");return}
+ let lines=keys.map(k=>{let x=cart[k],p=products[x.i];return `${p[0]} | Size: ${x.size} | Colour: ${x.colour} | Qty: ${x.qty} | Unit price: ${p[3]==null?"Quote required":money(p[3])}`});
+ let total=keys.reduce((s,k)=>{let x=cart[k];return s+(products[x.i][3]||0)*x.qty},0);
+ let msg=`*NEW ORDER - SIR JI SURGICALS*%0A%0A*Customer:* ${encodeURIComponent(name)}%0A*Hospital:* ${encodeURIComponent(document.getElementById('hospital').value)}%0A*Mobile:* ${encodeURIComponent(phone)}%0A*Address:* ${encodeURIComponent(document.getElementById('address').value)}%0A%0A*Items:*%0A${encodeURIComponent(lines.join("\n"))}%0A%0A*Listed-price subtotal:* ${encodeURIComponent(money(total))}%0A*GST:* Extra as applicable%0A*Remarks:* ${encodeURIComponent(document.getElementById('remarks').value)}%0A%0APlease confirm availability and final amount.`;
+ window.open("https://wa.me/919695640403?text="+msg,"_blank");
+}
+document.getElementById('search').addEventListener('input',render);document.getElementById('category').addEventListener('change',render);render();
+</script>
+</body></html>
